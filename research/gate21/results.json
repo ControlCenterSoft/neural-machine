@@ -1,0 +1,26 @@
+{
+  "tests_passed": 5,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "steps": 120,
+  "router_gradients_nonzero": true,
+  "causal_prefix_invariance": true,
+  "dense": {
+    "parameters": 11517,
+    "validation_accuracy": 0.316623,
+    "validation_loss": 2.097474,
+    "train_seconds": 0.480201,
+    "latency_batch8_ms": 0.44765
+  },
+  "acf": {
+    "parameters": 15905,
+    "validation_accuracy": 0.316406,
+    "validation_loss": 2.144224,
+    "train_seconds": 0.672344,
+    "latency_batch8_ms": 0.779857
+  },
+  "limitation": "Repeated text train/validation leakage; unequal parameter and compute budgets; CPU only"
+}
