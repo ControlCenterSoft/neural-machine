@@ -25,6 +25,16 @@ int main(void){
   assert(registry.count==1);
   s.count=1;
   assert(nt_abort(&pending)==0);
-  puts("NOF transaction: staged publication and abort PASS");
+  /* Rollback removes last object and invalidates its handle forever. */
+  nof_handle extra={0};
+  assert(nb_create(&s,data,4,&extra)==0);
+  assert(s.count==2);
+  assert(nb_rollback_last(&s,extra)==0);
+  assert(s.count==1 && s.meta.count==1);
+  nof_entry e;
+  assert(nof_query(&s.meta,extra,&e)==-1);
+  assert(nb_rollback_last(&s,h)==0);
+  assert(s.count==0 && s.meta.count==0);
+  puts("NOF transaction: staged publication, abort and rollback PASS");
   return 0;
 }
