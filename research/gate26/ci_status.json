@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-24",
+  "workflow_commit": "6f7ee4213152e835c8926562aff38b45016e1394",
+  "workflow_run_id": 51438707111,
+  "workflow_conclusion": "failure",
+  "jobs": [
+    {
+      "name": "stdlib-regression",
+      "conclusion": "failure",
+      "steps_available": false,
+      "logs_available": false
+    },
+    {
+      "name": "torch-regression",
+      "conclusion": "failure",
+      "steps_available": false,
+      "logs_available": false
+    }
+  ],
+  "local_tests": {
+    "gate24_25": {
+      "passed": 10
+    },
+    "stdlib_gates_12_15_16_17_20_23": {
+      "passed": 79
+    }
+  },
+  "diagnosis": "unknown: GitHub job steps empty and logs BlobNotFound; cannot attribute to code or runner",
+  "pretrained_model_imported": false
+}
