@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-24",
+  "environment": "assistant container PyTorch 2.10.0+cpu",
+  "tests_passed": 11,
+  "tests_failed": 0,
+  "gpu_probe": {
+    "status": "skipped",
+    "reason": "CUDA not available",
+    "gpu_measured": false
+  },
+  "physical_rtx2080ti_measured": false,
+  "pretrained_model_imported": false
+}
