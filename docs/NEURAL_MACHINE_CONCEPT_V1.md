@@ -55,3 +55,11 @@ Earlier prototypes explore CPU/GPU scheduling, memory residency, event state mac
 
 ## Decision
 Proceed with dual-track NMB-compatible import and independently trainable ACF-native research, while designing NDS and NMOS in parallel. Do not make native OS availability a blocker for scientific model evaluation.
+
+
+## Reference hardware and target (owner confirmation, 2026-12-23)
+- Two Xeon E5-2696 CPUs (exact variant/NUMA unverified), **256 GB RAM**, modified RTX 2080 Ti nominal 22 GB VRAM, 2 TB NVMe. Hardware specifications and throughput remain to be independently measured.
+- Research goal: approach >400 GB artifact model quality on defined task suites with a target 15–30 tokens/s, not a claim of universal equivalence.
+- Investigate 4–8 GB resident active core, sparse specialists, 256 GB warm RAM tier and NVMe cold knowledge/parameter tier. Avoid rereading full model artifacts per token.
+- Keep quality and throughput separate: a 400 GB artifact size is not a quality metric. Require comparisons against tuned small dense LLM, MoE and retrieval baselines.
+- Enforce bandwidth and cache-miss budgets; 256 GB RAM does not substitute for GPU VRAM. See `docs/HARDWARE_MATH_V1.md` and updated master prompt.
