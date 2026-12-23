@@ -1,0 +1,14 @@
+{
+  "n_seeds": 3,
+  "mean_delta_acf_minus_dense": {
+    "accuracy": -0.01801215608914693,
+    "loss": 0.02427840232849121,
+    "training_s": 0.16779517833432087,
+    "latency_ms": 0.18115500097337645
+  },
+  "accuracy_worse_seeds": 3,
+  "latency_worse_seeds": 3,
+  "loss_worse_seeds": 2,
+  "loss_better_seeds": 1,
+  "confidence": "descriptive only; not compute matched"
+}
