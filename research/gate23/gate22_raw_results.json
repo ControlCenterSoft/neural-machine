@@ -1,0 +1,54 @@
+{
+  "scope": "Gate22 original local CPU experiment",
+  "steps": 160,
+  "records": [
+    {
+      "seed": 1,
+      "mode": "dense",
+      "heldout_accuracy": 0.2389322966337204,
+      "heldout_loss": 2.6035313606262207,
+      "training_s": 0.6541571729994757,
+      "batch8_median_ms": 0.41262199920311105
+    },
+    {
+      "seed": 1,
+      "mode": "acf",
+      "heldout_accuracy": 0.2278645783662796,
+      "heldout_loss": 2.6433873176574707,
+      "training_s": 0.8079126829998131,
+      "batch8_median_ms": 0.5887269999220734
+    },
+    {
+      "seed": 2,
+      "mode": "dense",
+      "heldout_accuracy": 0.2278645783662796,
+      "heldout_loss": 2.585892677307129,
+      "training_s": 0.5895923669995682,
+      "batch8_median_ms": 0.44000299931212794
+    },
+    {
+      "seed": 2,
+      "mode": "acf",
+      "heldout_accuracy": 0.2141927033662796,
+      "heldout_loss": 2.5526065826416016,
+      "training_s": 0.8192990950010426,
+      "batch8_median_ms": 0.5623820015898673
+    },
+    {
+      "seed": 3,
+      "mode": "dense",
+      "heldout_accuracy": 0.2298177033662796,
+      "heldout_loss": 2.5636963844299316,
+      "training_s": 0.5959185089996026,
+      "batch8_median_ms": 0.3793639989453368
+    },
+    {
+      "seed": 3,
+      "mode": "acf",
+      "heldout_accuracy": 0.2005208283662796,
+      "heldout_loss": 2.6299617290496826,
+      "training_s": 0.7158418060007534,
+      "batch8_median_ms": 0.6243449988687644
+    }
+  ]
+}
