@@ -38,3 +38,4 @@ jobs:
           grep -F 'NMOS: HCCP PLACEMENT POLICY PASS (GPU EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: HCCP DUAL LANE QUEUE PASS (GPU EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: HCCP NOF DUAL TENSOR PASS (GPU EMULATED)' /tmp/nmos.log
+          grep -F 'NMOS: CPU DEVICE BACKEND PASS' /tmp/nmos.log
