@@ -30,6 +30,26 @@ int main(void){
   assert(pd_execute(&damaged,3,deps,2,1,&v)==-3);
   assert(gp_completed(&damaged.graph)==2);
   assert(pd_read(&damaged,1,&v)==-1);
-  puts("period_dataflow: checked transfer and corruption rejection PASS");
+  /* Capacity refusal must not relocate an input or publish a result. */
+  static pd_period full;
+  assert(pd_init(&full,nodes,&plan)==0);
+  assert(pd_execute(&full,1,0,0,3,&v)==0);
+  assert(pd_execute(&full,2,0,0,4,&v)==0);
+  full.store.count=NB_SLOTS;
+  assert(pd_execute(&full,3,deps,2,1,&v)==-6);
+  nof_entry before;
+  assert(nof_query(&full.store.meta,full.outputs[1],&before)==0);
+  assert(before.tier==NOF_VRAM);
+  assert(gp_completed(&full.graph)==2);
+  /* Overflow refusal must not relocate a dependency. */
+  static pd_period overflow;
+  assert(pd_init(&overflow,nodes,&plan)==0);
+  assert(pd_execute(&overflow,1,0,0,250,&v)==0);
+  assert(pd_execute(&overflow,2,0,0,4,&v)==0);
+  assert(pd_execute(&overflow,3,deps,2,5,&v)==-4);
+  assert(nof_query(&overflow.store.meta,overflow.outputs[1],&before)==0);
+  assert(before.tier==NOF_VRAM);
+  assert(gp_completed(&overflow.graph)==2);
+  puts("period_dataflow: integrity, capacity and overflow preflight PASS");
   return 0;
 }
