@@ -46,6 +46,20 @@ int nb_move(nb_store *s,nof_handle h,nof_tier dest){
   }
   return nof_finish_move(&s->meta,h,fence,1);
 }
+int nb_rollback_last(nb_store *s,nof_handle h){
+  if(!s||!s->count||!s->meta.count)return -1;
+  nb_slot *b=&s->slots[s->count-1];
+  nof_entry *e=&s->meta.objects[s->meta.count-1];
+  if(b->handle.id!=h.id||b->handle.version!=h.version||
+     e->handle.id!=h.id||e->handle.version!=h.version||
+     e->status!=NOF_READY||e->pins)return -1;
+  for(size_t i=0;i<b->size;i++){b->ram[i]=0;b->vram_emulated[i]=0;}
+  b->handle=(nof_handle){0,0};b->size=0;b->occupied=0;
+  *e=(nof_entry){0};
+  --s->count;--s->meta.count;
+  /* Never reuse object IDs: stale handles must remain invalid. */
+  return 0;
+}
 int nb_update(nb_store *s,nof_handle h,const uint8_t *data,size_t n,nof_handle *updated){
   nb_slot *b=slot(s,h);nof_entry e;
   if(!b||!data||!updated||n!=b->size||
