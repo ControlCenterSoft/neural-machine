@@ -21,6 +21,15 @@ int main(void){
   assert(p.copies==1);
   assert(gp_completed(&p.graph)==3);
   assert(pd_execute(&p,3,deps,2,1,&v)!=0);
-  puts("period_dataflow: byte-backed CPU/GPU-labelled graph PASS");
+  /* Fresh period: corruption of a source must block its consumer. */
+  static pd_period damaged;
+  assert(pd_init(&damaged,nodes,&plan)==0);
+  assert(pd_execute(&damaged,1,0,0,3,&v)==0);
+  assert(pd_execute(&damaged,2,0,0,4,&v)==0);
+  damaged.store.slots[0].ram[0]^=0x40;
+  assert(pd_execute(&damaged,3,deps,2,1,&v)==-3);
+  assert(gp_completed(&damaged.graph)==2);
+  assert(pd_read(&damaged,1,&v)==-1);
+  puts("period_dataflow: checked transfer and corruption rejection PASS");
   return 0;
 }
