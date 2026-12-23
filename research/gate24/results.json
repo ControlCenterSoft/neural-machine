@@ -1,0 +1,21 @@
+{
+  "scope": "Gate22 untrained CPU forward operator audit, PyTorch 2.10.0+cpu",
+  "batch": 8,
+  "sequence": 24,
+  "tests_passed": 6,
+  "dense": {
+    "parameters": 22372,
+    "profiled_flops": 6998016,
+    "median_ms": 0.466290999611374
+  },
+  "acf": {
+    "parameters": 22340,
+    "profiled_flops": 5341184,
+    "median_ms": 0.6632669974351302
+  },
+  "limitations": [
+    "FLOP coverage incomplete",
+    "No backward training compute",
+    "Not RTX 2080 Ti benchmark"
+  ]
+}
