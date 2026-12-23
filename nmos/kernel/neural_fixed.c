@@ -1,5 +1,4 @@
 #include "neural_fixed.h"
-#include <limits.h>
 static int checked(int64_t v,int32_t *out) {
     if(!out || v>INT32_MAX || v<INT32_MIN)return -1;
     *out=(int32_t)v;return 0;
