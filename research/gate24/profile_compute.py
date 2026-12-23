@@ -4,7 +4,11 @@ from pathlib import Path
 import torch
 from torch.profiler import profile,ProfilerActivity
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'gate22'))
-from experiment import Model,params,best_dense_ff
+from experiment import Model,params
+
+def best_dense_ff():
+    target=params(Model('acf'))
+    return min(range(16,256),key=lambda width:abs(params(Model('dense',ff=width))-target))
 def measure(mode,batch=8,seq=24,repeats=5):
  torch.manual_seed(24);model=Model(mode,ff=best_dense_ff()).eval();ids=torch.randint(0,128,(batch,seq))
  with torch.inference_mode():
