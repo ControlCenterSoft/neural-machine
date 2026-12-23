@@ -27,7 +27,7 @@ jobs:
           grub-mkrescue -o /tmp/nmos.iso /tmp/nmos-iso
       - name: Boot and assert serial output
         run: |
-          timeout 20s qemu-system-i386 -m 128 -cdrom /tmp/nmos.iso -boot d -nographic -serial stdio -monitor none -no-reboot > /tmp/nmos.log 2>&1 || rc=$?
+          timeout 20s qemu-system-i386 -m 128 -cdrom /tmp/nmos.iso -boot d -display none -serial stdio -monitor none -no-reboot > /tmp/nmos.log 2>&1 || rc=$?
           cat /tmp/nmos.log
           grep -F 'NMOS: BOOT OK' /tmp/nmos.log
           grep -F 'NMOS: CPU NEURAL GRAPH PASS (GPU BRANCH EMULATED)' /tmp/nmos.log
