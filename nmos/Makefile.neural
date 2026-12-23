@@ -45,8 +45,12 @@ build/tensor_dual_period.o: ../neabi/tensor_dual_period.c ../neabi/tensor_dual_p
 	$(CC) $(CFLAGS) -c $< -o $@
 build/dual_tensor_smoke.o: kernel/dual_tensor_smoke.c ../neabi/tensor_dual_period.h | build
 	$(CC) $(CFLAGS) -c $< -o $@
-build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o build/period_queue.o build/queue_smoke.o build/tensor_dual_period.o build/dual_tensor_smoke.o kernel/linker.ld
-	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o build/period_queue.o build/queue_smoke.o build/tensor_dual_period.o build/dual_tensor_smoke.o
+build/device_backend.o: ../neabi/device_backend.c ../neabi/device_backend.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/backend_smoke.o: kernel/backend_smoke.c ../neabi/device_backend.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o build/period_queue.o build/queue_smoke.o build/tensor_dual_period.o build/dual_tensor_smoke.o build/device_backend.o build/backend_smoke.o kernel/linker.ld
+	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o build/period_queue.o build/queue_smoke.o build/tensor_dual_period.o build/dual_tensor_smoke.o build/device_backend.o build/backend_smoke.o
 inspect: all
 	file build/nmos-neural.elf
 	grub-file --is-x86-multiboot build/nmos-neural.elf
