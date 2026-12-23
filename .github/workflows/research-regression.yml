@@ -30,6 +30,8 @@ jobs:
           python-version: "3.11"
       - name: Gate 12 NDS
         run: PYTHONPATH=research/gate12 python -m unittest discover -s research/gate12 -p 'test_*.py' -v
+      - name: Gate 31 NDS snapshot and recovery
+        run: PYTHONPATH=research/gate12:research/gate31 python -m unittest discover -s research/gate31 -p 'test_*.py' -v
       - name: Gate 15 external memory
         run: PYTHONPATH=research/gate15 python -m unittest discover -s research/gate15 -p 'test_*.py' -v
       - name: Gate 16 retrieval evidence
