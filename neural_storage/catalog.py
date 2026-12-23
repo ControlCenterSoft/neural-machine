@@ -40,7 +40,10 @@ class Catalog:
     def get(self, ref: ObjectRef) -> bytes:
         if len(ref.digest) != 64 or any(c not in "0123456789abcdef" for c in ref.digest):
             raise ValueError("invalid digest")
-        data = (self.objects / ref.digest).read_bytes()
+        try:
+            data = (self.objects / ref.digest).read_bytes()
+        except FileNotFoundError as exc:
+            raise ValueError("missing object") from exc
         if sha256(data).hexdigest() != ref.digest or len(data) != ref.size:
             raise ValueError("corrupted object")
         return data
