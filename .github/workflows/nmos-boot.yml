@@ -32,3 +32,4 @@ jobs:
           grep -F 'NMOS: BOOT OK' /tmp/nmos.log
           grep -F 'NMOS: CPU NEURAL GRAPH PASS (GPU BRANCH EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: NOF BYTE OBJECT PASS (VRAM EMULATED)' /tmp/nmos.log
+          grep -F 'NMOS: HCCP DEPENDENCY GRAPH PASS (GPU EMULATED)' /tmp/nmos.log
