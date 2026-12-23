@@ -2,7 +2,7 @@
 
 Extends the existing Gate12 host-filesystem NDS prototype with named immutable snapshot manifests, point-in-time reads, checked restore (new generation), per-blob SHA-256 verification, stale-generation rejection and deterministic fault-injection points before snapshot write / restore publication.
 
-**Local verification:** 7 smoke assertions passed using a manually reconstructed local copy of Gate12+Gate31. The 12 committed unit tests have been authored but **have not been run as a complete suite from a clean GitHub checkout**. GitHub CI green status not confirmed.
+**Local verification:** 12/12 unit tests passed (0.068 s) using manually reconstructed copies of the published Gate12 and Gate31 sources. This is not a clean GitHub checkout; GitHub CI green status not confirmed.
 
 Reproduce: `PYTHONPATH=research/gate12:research/gate31 python -m unittest -v research/gate31/test_snapshots.py`.
 
