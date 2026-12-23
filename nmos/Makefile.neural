@@ -37,8 +37,12 @@ build/placement_policy.o: ../neabi/placement_policy.c ../neabi/placement_policy.
 	$(CC) $(CFLAGS) -c $< -o $@
 build/placement_smoke.o: kernel/placement_smoke.c ../neabi/placement_policy.h | build
 	$(CC) $(CFLAGS) -c $< -o $@
-build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o kernel/linker.ld
-	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o
+build/period_queue.o: ../neabi/period_queue.c ../neabi/period_queue.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/queue_smoke.o: kernel/queue_smoke.c ../neabi/period_queue.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o build/period_queue.o build/queue_smoke.o kernel/linker.ld
+	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o build/placement_policy.o build/placement_smoke.o build/period_queue.o build/queue_smoke.o
 inspect: all
 	file build/nmos-neural.elf
 	grub-file --is-x86-multiboot build/nmos-neural.elf
