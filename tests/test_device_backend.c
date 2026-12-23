@@ -20,6 +20,7 @@ int main(void){
  assert(tp_read(&ctx,&out,result,2)==0);
  assert(result[0]==8&&result[1]==18);
  assert(db_cpu_collect(&backend,ticket,&out)==-1);
+ stale.serial=1;
  assert(db_cpu_submit(&backend,&ctx,matrix,vector,&ticket)==0);
  assert(db_cpu_poll(&backend,stale,&state)==-1);
  puts("device_backend: submit, poll, compute, collect, stale ticket PASS");
