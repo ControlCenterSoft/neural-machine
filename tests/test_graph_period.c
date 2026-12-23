@@ -28,6 +28,12 @@ int main(void){
   assert(gp_finish(&g,3,w,1)==0);
   assert(gp_finish(&g,4,v,1)==0);
   assert(gp_completed(&g)==4);
-  puts("graph_period: event-driven CPU/GPU scheduling passed");
+  hc9_node cyclic[2]={{10,{11},1,HC9_CPU,1,1,4},
+                      {11,{10},1,HC9_GPU,1,1,4}};
+  hc9_plan manual={0};
+  manual.count=2;manual.events[0].id=10;manual.events[0].device=HC9_CPU;
+  manual.events[1].id=11;manual.events[1].device=HC9_GPU;
+  assert(gp_init(&g,cyclic,&manual)==-1);
+  puts("graph_period: event-driven CPU/GPU scheduling and cycle rejection passed");
   return 0;
 }
