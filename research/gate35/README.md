@@ -1,0 +1,7 @@
+# Neural Machine Gate35 — fail-closed GPU safety supervision
+
+2026-12-24: 14/14 local unit tests passed on CPU-only host. Real `nvidia-smi` probe returned **blocked**, reason `FileNotFoundError`, exit code 2. No GPU work was launched. Gate35 wraps the Gate34 CUDA benchmark with NVIDIA telemetry preflight and polling (100ms default). Caps are fixed to at most **68°C** and **85% GPU utilization**; callers cannot relax them. On missing/invalid telemetry, preflight blocks; if the sensor disappears, time expires or thresholds are exceeded during execution, the wrapper kills the child process group. Outputs a JSON audit file and exits nonzero unless child finishes successfully.
+
+Usage on an **authorized, idle research GPU host** with nvidia-smi and CUDA-enabled PyTorch: `python research/gate35/guard.py --probe research/gate34/gpu_probe.py --mib 8 --repeats 3 --out gate35_gpu.json`.
+
+**Important limitations:** Sensor polling cannot guarantee an absolute temperature ceiling between polls. GPU utilization is an instantaneous telemetry reading, not an enforced hardware power/compute cap. No GPU power, clocks or temperature settings are changed. This does not isolate a busy shared GPU, nor prevent pre-existing jobs from raising temperatures. NVIDIA GPU index 0 is assumed; verify target device mapping. Never run on production hardware without authorization. No physical RTX 2080 Ti measurements, pretrained LLM, token throughput or 400GB-artifact-quality claims. GitHub CI green status not independently confirmed.
