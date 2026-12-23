@@ -57,6 +57,8 @@ jobs:
         run: PYTHONPATH=research/gate21 python -m unittest discover -s research/gate21 -p 'test_*.py' -v
       - name: Gate 22 held-out model comparison
         run: PYTHONPATH=research/gate22 python -m unittest discover -s research/gate22 -p 'test_*.py' -v
+      - name: Gate 27 independent GPT-2 NumPy/PyTorch parity
+        run: PYTHONPATH=research/gate27 python -m unittest discover -s research/gate27 -p 'test_*.py' -v
       - name: Gate 24 profiler and Gate 25 source contract
         env:
           OPENBLAS_NUM_THREADS: "1"
