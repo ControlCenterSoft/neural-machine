@@ -8,6 +8,7 @@ int pd_init(pd_period *p,const hc9_node *nodes,const hc9_plan *plan){
   if(!p||!nodes||!plan||!plan->count||plan->count>NB_SLOTS)return -1;
   if(gp_init(&p->graph,nodes,plan))return -1;
   p->count=plan->count;p->copies=0;
+  p->integrity.count=0;
   for(size_t i=0;i<p->count;i++){
     p->ids[i]=plan->events[i].id;
     p->outputs[i]=(nof_handle){0,0};
@@ -31,8 +32,9 @@ int pd_execute(pd_period *p,uint32_t id,const uint32_t *deps,
     if(src<0||!p->outputs[src].id)return -2;
     nof_entry e;
     if(nof_query(&p->store.meta,p->outputs[src],&e))return -2;
+    if(ni_verify(&p->integrity,&p->store,p->outputs[src]))return -3;
     if(e.tier!=tier){
-      if(nb_move(&p->store,p->outputs[src],tier))return -3;
+      if(ni_move_checked(&p->integrity,&p->store,p->outputs[src],tier))return -3;
       p->copies++;
     }
     uint8_t value=0;
@@ -47,7 +49,11 @@ int pd_execute(pd_period *p,uint32_t id,const uint32_t *deps,
     gp_finish(&p->graph,id,token,0);
     return -6;
   }
-  if(tier==NOF_VRAM && nb_move(&p->store,output,tier)){
+  if(ni_register(&p->integrity,&p->store,output)){
+    gp_finish(&p->graph,id,token,0);
+    return -6;
+  }
+  if(tier==NOF_VRAM && ni_move_checked(&p->integrity,&p->store,output,tier)){
     gp_finish(&p->graph,id,token,0);
     return -6;
   }
@@ -61,5 +67,6 @@ int pd_read(const pd_period *p,uint32_t id,uint8_t *value){
   if(idx<0||!p->outputs[idx].id)return -1;
   nof_entry e;
   if(nof_query(&p->store.meta,p->outputs[idx],&e))return -1;
+  if(ni_verify(&p->integrity,&p->store,p->outputs[idx]))return -1;
   return nb_read(&p->store,p->outputs[idx],e.tier,value,1)==1?0:-1;
 }
