@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-24",
+  "gate": 30,
+  "local_tests_passed": 12,
+  "local_tests_failed": 0,
+  "run_duration_s": 0.03,
+  "scope": "Offline end-to-end text->byte-level BPE->GPT-2 NumPy logits->greedy tokens->text",
+  "checkpoint": "synthetic 1-layer 8-dimensional random weights, vocab 256, context 24",
+  "integrity": "SHA-256 four-file manifest tested with tampering and missing manifest entry",
+  "integration_issue": "Initial local Gate28 copy lacked load_model; restored loader from published Gate27 then reran tests",
+  "github_ci_verified": false,
+  "real_pretrained_model_imported": false,
+  "real_tokenizer_parity": false,
+  "hardware_benchmark": false,
+  "quality_claims": false
+}
