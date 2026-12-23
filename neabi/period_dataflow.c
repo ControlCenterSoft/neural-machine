@@ -25,8 +25,25 @@ int pd_execute(pd_period *p,uint32_t id,const uint32_t *deps,
     if(p->graph.nodes[i].id==id)node=&p->graph.nodes[i];
   if(!node||node->ndeps!=n)return -1;
   for(size_t j=0;j<n;j++)if(node->deps[j]!=deps[j])return -1;
+  /* Refuse work before modifying residency when output capacity is exhausted. */
+  if(p->store.count>=NB_SLOTS || p->store.meta.count>=NOF_CAP ||
+     p->integrity.count>=NB_SLOTS)return -6;
+  gp_state state;
+  if(gp_state_of(&p->graph,id,&state)||state!=GP_ELIGIBLE)return -5;
   nof_tier tier=node->device==HC9_CPU?NOF_RAM:NOF_VRAM;
   uint8_t sum=input;
+  /* Validate all inputs and arithmetic before any transfer side effect. */
+  for(size_t j=0;j<n;j++){
+    int src=index_of(p,deps[j]);
+    if(src<0||!p->outputs[src].id)return -2;
+    if(ni_verify(&p->integrity,&p->store,p->outputs[src]))return -3;
+    nof_entry e;
+    if(nof_query(&p->store.meta,p->outputs[src],&e))return -3;
+    uint8_t value=0;
+    if(nb_read(&p->store,p->outputs[src],e.tier,&value,1)!=1)return -3;
+    if((unsigned)sum+value>255u)return -4;
+    sum=(uint8_t)(sum+value);
+  }
   for(size_t j=0;j<n;j++){
     int src=index_of(p,deps[j]);
     if(src<0||!p->outputs[src].id)return -2;
@@ -39,8 +56,6 @@ int pd_execute(pd_period *p,uint32_t id,const uint32_t *deps,
     }
     uint8_t value=0;
     if(nb_read(&p->store,p->outputs[src],tier,&value,1)!=1)return -3;
-    if((unsigned)sum+value>255u)return -4;
-    sum=(uint8_t)(sum+value);
   }
   uint64_t token=0;
   if(gp_start(&p->graph,id,&token))return -5;
