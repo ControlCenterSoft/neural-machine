@@ -1,0 +1,30 @@
+{
+  "scope": "random initialized TinyGPT, NumPy independent inference vs PyTorch CPU",
+  "tests_passed": 8,
+  "cases": [
+    {
+      "batch": 1,
+      "sequence": 1,
+      "max_abs_error": 1.4300273509793016e-7,
+      "top1_equal": true
+    },
+    {
+      "batch": 3,
+      "sequence": 7,
+      "max_abs_error": 3.852794403513826e-7,
+      "top1_equal": true
+    },
+    {
+      "batch": 2,
+      "sequence": 32,
+      "max_abs_error": 4.3196411469992313e-7,
+      "top1_equal": true
+    },
+    {
+      "batch": 4,
+      "sequence": 2,
+      "max_abs_error": 3.5558451760842047e-7,
+      "top1_equal": true
+    }
+  ]
+}
