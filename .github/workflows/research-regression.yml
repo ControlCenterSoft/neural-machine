@@ -1,0 +1,66 @@
+name: Neural Machine research regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research/**"
+      - ".github/workflows/research-regression.yml"
+  pull_request:
+    paths:
+      - "research/**"
+      - ".github/workflows/research-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stdlib-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Gate 12 NDS
+        run: PYTHONPATH=research/gate12 python -m unittest discover -s research/gate12 -p 'test_*.py' -v
+      - name: Gate 15 external memory
+        run: PYTHONPATH=research/gate15 python -m unittest discover -s research/gate15 -p 'test_*.py' -v
+      - name: Gate 16 retrieval evidence
+        run: PYTHONPATH=research/gate16 python -m unittest discover -s research/gate16 -p 'test_*.py' -v
+      - name: Gate 17 evaluation
+        run: PYTHONPATH=research/gate17 python -m unittest discover -s research/gate17 -p 'test_*.py' -v
+      - name: Gate 20 fail-closed acceptance
+        run: PYTHONPATH=research/gate20 python -m unittest discover -s research/gate20 -p 'test_*.py' -v
+      - name: Gate 23 paired-seed audit
+        run: PYTHONPATH=research/gate23 python -m unittest discover -s research/gate23 -p 'test_*.py' -v
+
+  torch-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install research dependencies
+        run: python -m pip install --disable-pip-version-check "torch>=2.2,<3" "numpy>=1.26,<3" "scipy>=1.11,<2" "safetensors>=0.4,<1"
+      - name: Gate 19 Safetensors validation
+        run: PYTHONPATH=research/gate19 python -m unittest discover -s research/gate19 -p 'test_*.py' -v
+      - name: Gate 21 ACF causality and gradient
+        run: PYTHONPATH=research/gate21 python -m unittest discover -s research/gate21 -p 'test_*.py' -v
+      - name: Gate 22 held-out model comparison
+        run: PYTHONPATH=research/gate22 python -m unittest discover -s research/gate22 -p 'test_*.py' -v
+      - name: Gate 24 profiler and Gate 25 source contract
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          PYTHONPATH: research/gate22:research/gate24:research/gate25
+        run: |
+          python -m unittest discover -s research/gate24 -p 'test_*.py' -v
+          python -m unittest discover -s research/gate25 -p 'test_*.py' -v
