@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-24",
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "weights": "random synthetic GPT-2 fixture from Gate30",
+  "prompts": [
+    {
+      "text": "Hello",
+      "tokens": 5,
+      "max_abs_error": 1.4405929046890087e-8
+    },
+    {
+      "text": "Привет 🚀",
+      "tokens": 17,
+      "max_abs_error": 1.3219905489747497e-8
+    },
+    {
+      "text": "日本語",
+      "tokens": 9,
+      "max_abs_error": 1.361304315106171e-8
+    }
+  ],
+  "pretrained_weights_imported": false,
+  "official_tokenizer_parity": false,
+  "official_transformers_parity": false,
+  "github_ci_green": false,
+  "network": {
+    "huggingface_dns": "failed",
+    "github_dns": "failed"
+  },
+  "production_changed": false
+}
