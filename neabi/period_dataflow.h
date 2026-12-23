@@ -1,9 +1,10 @@
 #ifndef PERIOD_DATAFLOW_H
 #define PERIOD_DATAFLOW_H
-#include "nof_bytes.h"
+#include "nof_integrity.h"
 #include "graph_period.h"
 typedef struct {
   nb_store store;
+  ni_registry integrity;
   gp_graph graph;
   nof_handle outputs[HC9_MAX_NODES];
   uint32_t ids[HC9_MAX_NODES];
