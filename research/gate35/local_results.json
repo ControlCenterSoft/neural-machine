@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-24",
+  "tests_passed": 14,
+  "tests_failed": 0,
+  "actual_probe": {
+    "status": "blocked",
+    "reason": "sensor unavailable: FileNotFoundError",
+    "exit_code": 2
+  },
+  "physical_gpu_measured": false,
+  "limits": {
+    "temperature_c": 68,
+    "utilization_percent": 85
+  },
+  "safety_caveat": "Polling is not a hardware-enforced limit"
+}
