@@ -5,6 +5,7 @@ int nm_graph_smoke(void);
 int nm_dataflow_smoke(void);
 int nm_tensor_smoke(void);
 int nm_placement_smoke(void);
+int nm_queue_smoke(void);
 #define COM1 0x3f8
 static inline void outb(uint16_t port,uint8_t v) {
     __asm__ volatile("outb %0,%1"::"a"(v),"Nd"(port));
@@ -52,4 +53,7 @@ void kernel_main(uint32_t magic,uint32_t mbi) {
     if(nm_placement_smoke()==0)
         emit("NMOS: HCCP PLACEMENT POLICY PASS (GPU EMULATED)\n");
     else emit("NMOS: HCCP PLACEMENT POLICY FAIL\n");
+    if(nm_queue_smoke()==0)
+        emit("NMOS: HCCP DUAL LANE QUEUE PASS (GPU EMULATED)\n");
+    else emit("NMOS: HCCP DUAL LANE QUEUE FAIL\n");
 }
