@@ -67,6 +67,8 @@ jobs:
         run: PYTHONPATH=research/gate29 python -m unittest discover -s research/gate29 -p 'test_*.py' -v
       - name: Gate 30 full offline text-to-logits-to-text integration
         run: PYTHONPATH=research/gate27:research/gate29:research/gate30 python -m unittest discover -s research/gate30 -p 'test_*.py' -v
+      - name: Gate 32 independent multilingual checkpoint parity
+        run: PYTHONPATH=research/gate27:research/gate29:research/gate30:research/gate32 python -m unittest discover -s research/gate32 -p 'test_*.py' -v
       - name: Gate 24 profiler and Gate 25 source contract
         env:
           OPENBLAS_NUM_THREADS: "1"
