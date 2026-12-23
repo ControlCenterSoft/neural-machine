@@ -1,0 +1,13 @@
+{
+  "tests_passed": 14,
+  "adapter": "deterministic extractor (NOT LLM)",
+  "examples": 4,
+  "accuracy": {
+    "closed": 0,
+    "retrieved": 1,
+    "oracle": 1,
+    "distractor": 0
+  },
+  "initial_test_failure": "decimal regex truncated 7.4; corrected and retested",
+  "pretrained_model_imported": false
+}
