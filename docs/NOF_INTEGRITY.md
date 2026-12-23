@@ -8,9 +8,11 @@ update or device authentication is implemented.
 The test deliberately corrupts the emulated VRAM array and confirms that
 integrity verification fails. It also checks version invalidation.
 
-Important limitation: the current byte-backed backend permits copying a
-corrupted buffer back to RAM. Integrity validation must become a mandatory
-gate in the future trusted transfer backend, not an optional caller check.
+The new ni_move_checked() rejects corrupted source objects before copying
+and checks the destination after copying. The lower-level nb_move() API
+remains unchecked and can still be called directly; the future trusted
+NMOS backend must enforce integrity at the lowest device boundary.
+This prototype has no locking or recovery from a post-copy integrity failure.
 No GPU hardware, NVMe persistence or running NMOS is involved.
 
 Build:
