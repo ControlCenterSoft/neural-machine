@@ -37,6 +37,22 @@ int gp_init(gp_graph *g,const hc9_node *nodes,const hc9_plan *plan){
   for(size_t i=0;i<tmp.count;i++)
     for(size_t j=0;j<tmp.nodes[i].ndeps;j++)
       if(!lookup(&tmp,tmp.nodes[i].deps[j]))return -1;
+  /* Reject cycles even if a caller supplies a handcrafted plan. */
+  uint8_t resolved[HC9_MAX_NODES]={0};
+  for(size_t pass=0;pass<tmp.count;pass++){
+    size_t chosen=tmp.count;
+    for(size_t i=0;i<tmp.count;i++)if(!resolved[i]){
+      int ready=1;
+      for(size_t j=0;j<tmp.nodes[i].ndeps;j++){
+        size_t k=0;
+        for(;k<tmp.count;k++)if(tmp.nodes[k].id==tmp.nodes[i].deps[j])break;
+        if(k==tmp.count||!resolved[k]){ready=0;break;}
+      }
+      if(ready){chosen=i;break;}
+    }
+    if(chosen==tmp.count)return -1;
+    resolved[chosen]=1;
+  }
   refresh(&tmp);*g=tmp;return 0;
 }
 int gp_state_of(const gp_graph *g,uint32_t id,gp_state *state){
