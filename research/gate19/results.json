@@ -1,0 +1,8 @@
+{
+  "tests_passed": 14,
+  "tests_failed": 0,
+  "weights": "synthetic test tensors",
+  "real_pretrained_model_imported": false,
+  "independent_ir_parity": false,
+  "hardware_benchmark": false
+}
