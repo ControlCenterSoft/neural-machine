@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-24",
+  "issue": "Gate24 imported missing best_dense_ff from published Gate22",
+  "fix_commit": "436a716794d6d939f955c740ad6d4c5a7117f660",
+  "local_tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "environment": "PyTorch 2.10.0+cpu",
+  "batch": 8,
+  "sequence": 24,
+  "dense": {
+    "parameters": 22372,
+    "profiled_flops": 6998016,
+    "median_ms": 0.4673
+  },
+  "acf": {
+    "parameters": 22340,
+    "profiled_flops": 5341184,
+    "median_ms": 0.6545
+  },
+  "caveat": "Local reconstructed source test; not verified GitHub CI; incomplete profiler FLOPs"
+}
