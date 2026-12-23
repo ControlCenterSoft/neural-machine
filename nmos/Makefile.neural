@@ -27,8 +27,14 @@ build/period_dataflow.o: ../neabi/period_dataflow.c ../neabi/period_dataflow.h |
 	$(CC) $(CFLAGS) -c $< -o $@
 build/dataflow_smoke.o: kernel/dataflow_smoke.c ../neabi/period_dataflow.h | build
 	$(CC) $(CFLAGS) -c $< -o $@
-build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o kernel/linker.ld
-	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o
+build/nof_transaction.o: ../neabi/nof_transaction.c ../neabi/nof_transaction.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/tensor_period.o: ../neabi/tensor_period.c ../neabi/tensor_period.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/tensor_smoke.o: kernel/tensor_smoke.c ../neabi/tensor_period.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o kernel/linker.ld
+	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o build/graph_period.o build/graph_smoke.o build/nof_integrity.o build/period_dataflow.o build/dataflow_smoke.o build/nof_transaction.o build/tensor_period.o build/tensor_smoke.o
 inspect: all
 	file build/nmos-neural.elf
 	grub-file --is-x86-multiboot build/nmos-neural.elf
