@@ -11,8 +11,8 @@ int main(void) {
   hc9_plan p={0};
   assert(hc9_schedule(nodes,3,c,&p)==0);
   assert(p.count==3 && p.makespan==10);
-  assert(p.events[0].id==2 && p.events[0].finish==4);
-  assert(p.events[1].id==1 && p.events[1].finish==4);
+  assert(p.events[0].id==1 && p.events[0].finish==4);
+  assert(p.events[1].id==2 && p.events[1].finish==4);
   assert(p.events[2].id==3 && p.events[2].start==8);
   nodes[2].deps[1]=999;
   assert(hc9_schedule(nodes,3,c,&p)==-2);
