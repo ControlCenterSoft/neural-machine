@@ -1,0 +1,12 @@
+{
+  "scope": "exact lexical retrieval, synthetic device codes; not LLM or paraphrase generalization",
+  "records_initial": 150,
+  "records_added": 150,
+  "heldout_answer_accuracy_before": 0,
+  "heldout_answer_accuracy_after": 1,
+  "unseen_abstention_before": 1,
+  "negative_abstention_after": 1,
+  "model_weight_updates": 0,
+  "memory_version": "555bbbfd361502858235d43490b5fdabe73b013341b638fec087606a0d8ada04",
+  "unit_tests_passed": 12
+}
