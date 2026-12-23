@@ -1,0 +1,22 @@
+/* Multiboot v1 entry: GRUB starts in 32-bit protected mode. */
+.set MB_MAGIC, 0x1BADB002
+.set MB_FLAGS, 0x00000003
+.set MB_CHECKSUM, -(MB_MAGIC + MB_FLAGS)
+.section .multiboot,"a"
+.align 4
+.long MB_MAGIC, MB_FLAGS, MB_CHECKSUM
+.section .bss,"aw",@nobits
+.align 16
+stack_bottom: .skip 16384
+stack_top:
+.section .text,"ax"
+.global _start
+.type _start,@function
+_start:
+    cli
+    mov $stack_top, %esp
+    push %ebx
+    push %eax
+    call kernel_main
+1:  hlt
+    jmp 1b
