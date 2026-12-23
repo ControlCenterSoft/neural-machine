@@ -34,3 +34,4 @@ jobs:
           grep -F 'NMOS: NOF BYTE OBJECT PASS (VRAM EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: HCCP DEPENDENCY GRAPH PASS (GPU EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: NOF HCCP DATAFLOW PASS (GPU EMULATED)' /tmp/nmos.log
+          grep -F 'NMOS: NOF TENSOR MATVEC PASS (GPU EMULATED)' /tmp/nmos.log
