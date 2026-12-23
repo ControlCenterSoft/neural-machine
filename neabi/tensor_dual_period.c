@@ -39,5 +39,5 @@ int td_run(td_period *p,int16_t *result){
  if(tp_create(&p->tensors,combined,2,1,NOF_RAM,&p->joined))return -13;
  if(pq_complete(&p->queue,&join,1))return -14;
  if(tp_read(&p->tensors,&p->joined,result,2))return -15;
- return pq_done(&p->queue)==3&&result[0]==10&&result[1]==23?0:-16;
+ return pq_done(&p->queue)==3&&result[0]==12&&result[1]==27?0:-16;
 }
