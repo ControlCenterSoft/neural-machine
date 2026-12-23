@@ -1,5 +1,4 @@
 #include "nof_core.h"
-#include <limits.h>
 static int tier_ok(nof_tier t){return t==NOF_RAM||t==NOF_VRAM||t==NOF_NVME;}
 static nof_entry *lookup(nof_space *s,nof_handle h){
   if(!s||!h.id||!h.version)return 0;
