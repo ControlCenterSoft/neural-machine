@@ -10,7 +10,8 @@ static const hc9_plan plan={
 };
 int td_init(td_period *p){
  if(!p)return -1;
- *p=(td_period){0};
+ volatile uint8_t *raw=(volatile uint8_t *)p;
+ for(size_t i=0;i<sizeof(*p);i++)raw[i]=0;
  return pq_init(&p->queue,nodes,&plan);
 }
 int td_run(td_period *p,int16_t *result){
