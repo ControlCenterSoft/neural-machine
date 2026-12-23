@@ -15,6 +15,6 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic neabi/graph_period.c \
 
 Limitations: task completions are software-provided; the API does not
 verify hardware fences, NOF residency or actual computation. The scheduler
-does not yet validate cycles at initialization (use hc9_schedule before
-gp_init), enforce memory capacity, or guarantee fairness. It is not
+rejects cyclic dependencies at initialization, but does not enforce memory
+capacity or guarantee fairness. It is not
 thread-safe. A GPU-labeled lane is not a GPU driver.
