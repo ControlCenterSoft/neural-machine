@@ -1,0 +1,1 @@
+{"max_abs_logit_error":2.056882878243016e-6,"token_match":true,"heldout_accuracy":0.8873698115348816,"parameters":28544,"scope":"Trained synthetic TinyGPT CPU PyTorch vs NumPy; NOT native GPU or external LLM","unit_tests_passed":4}
