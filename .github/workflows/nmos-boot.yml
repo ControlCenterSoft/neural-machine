@@ -36,3 +36,4 @@ jobs:
           grep -F 'NMOS: NOF HCCP DATAFLOW PASS (GPU EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: NOF TENSOR MATVEC PASS (GPU EMULATED)' /tmp/nmos.log
           grep -F 'NMOS: HCCP PLACEMENT POLICY PASS (GPU EMULATED)' /tmp/nmos.log
+          grep -F 'NMOS: HCCP DUAL LANE QUEUE PASS (GPU EMULATED)' /tmp/nmos.log
