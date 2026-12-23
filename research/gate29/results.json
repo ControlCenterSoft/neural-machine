@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-24",
+  "local_tests_passed": 11,
+  "local_tests_failed": 0,
+  "weights": "none",
+  "real_tokenizer_files": "not acquired",
+  "official_tokenizer_parity_verified": false,
+  "github_ci_green": false
+}
