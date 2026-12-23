@@ -1,6 +1,6 @@
-# NEURAL MACHINE — MASTER PROMPT 1.0
+# NEURAL MACHINE — MASTER PROMPT 1.1
 Date: 2026-12-23
-Status: approved strategic research brief
+Status: approved strategic research brief; hardware profile and quantitative target updated 2026-12-23
 Project: Neural Machine | OS: Neural Machine OS (NMOS) | Native storage: Neural Data Storage (NDS)
 
 ## ROLE AND MISSION
@@ -84,3 +84,32 @@ Continue independently through safe analysis, code, tests, simulations and docum
 
 ## DEFINITION OF SUCCESS
 The first scientific milestone is NOT a new OS. It is an independently reproducible ACF advantage over a matched baseline or a clearly falsified hypothesis, plus an exact-import NMB path. The eventual product milestone is an independent bootable NMOS with native NDS, usable GPU driver, original Neural Model, safe continual learning and standards-compatible LLM API.
+
+
+## TARGET REFERENCE HARDWARE AND QUANTITATIVE RESEARCH GOAL — 2026-12-23 UPDATE
+**Reference configuration supplied by project owner (not independently benchmarked):**
+- GPU: modified NVIDIA RTX 2080 Ti with nominal 22 GB VRAM; original card specification must not be assumed to hold for modification without testing.
+- CPU: two Intel Xeon E5-2696 processors; exact generation, clock, NUMA topology and memory channels to be verified.
+- System RAM: **256 GB** (owner-confirmed).
+- Storage: **2 TB NVMe**; controller, sustained bandwidth, random IOPS, filesystem and thermals unverified.
+- PCIe topology, GPU stability, actual memory bandwidth and model runtime access: unverified.
+
+**Aspirational workload goal:** approach the task-specific answer quality of substantially larger (>400 GB weight-artifact) models while sustaining **15–30 generated tokens/second** at batch 1 on this reference hardware. Treat the size of a model artifact as neither an intelligence score nor a directly comparable parameter count. No claim of universal parity.
+
+**Physical constraints and equations:**
+- For active weights W bytes and effective resident-memory bandwidth B bytes/s, weight-read-bound decoding has lower-bound time T >= W/B, or tokens/s <= B/W, ignoring compute, cache and overhead. This bound applies only to weights actually read each token.
+- For D bytes fetched from disk per token, T >= D/B_disk (assuming that transfer is on the critical path). With ideal overlap, T >= max(W/B_vram, D/B_disk); without overlap, costs can add. Include RAM and PCIe links, cache miss patterns, compute and KV cache in measured models.
+- A 400 GB artifact at 3.5 GB/s sequential disk bandwidth requires ~114.3 s for a complete cold read; repeated full reads per token are incompatible with 15–30 tokens/s. This is a hypothetical illustration, not hardware measurement.
+- At an **assumed** effective VRAM bandwidth of 185 GB/s, 4 GB active weight reads imply a bandwidth-only ceiling of 46.25 tokens/s; 8 GB imply 23.125 tokens/s. Neither is a measured throughput forecast.
+- 256 GB RAM permits substantial warm model state but is not equivalent to 256 GB VRAM; RAM-to-GPU transfer and CPU compute limits remain.
+- 400 GB FP16/BF16 weights represent ~200B parameters (decimal units), before metadata. For INT4 the effective parameter count and artifact size depend on quantization metadata. Avoid conflating FP16 artifact size with a 400 GB quantized artifact.
+- GPU VRAM capacity is not wholly available for weights: reserve space for runtime, activations, KV cache, fragmentation and driver overhead.
+
+**Mandatory hypotheses and architectures to test:**
+H6: a small resident neural core (research target 4–8 GB) plus dynamically routed specialists, retrieval and persistent external memory can improve quality per active GB and knowledge update cost.
+H7: storing up to hundreds of GB of modules/knowledge in NVMe, caching hot modules in 256 GB RAM and prefetching only required modules to VRAM can meet target throughput for specified workloads with high locality. A cold random expert-per-token pattern may fail.
+H8: an optimized CPU+GPU concurrent execution path improves end-to-end p95 or energy per correct answer over the best GPU-only or CPU-offload baseline, including NUMA and transfer costs.
+
+**Benchmarks and ablations:** verify the actual RAM topology, memory bandwidth, GPU memory bandwidth, PCIe transfer rates, sustained NVMe throughput and thermals. Compare dense small LLM, MoE, retrieval-augmented model and ACF under matched evaluation. Test cold vs warm caches, 0/0.5/1/4 GB disk fetch per token, KV growth, expert churn, context length and batch sizes. Track accuracy, TTFT, p50/p95 tokens/s, bytes/token by tier, page faults, energy/answer, total wall-clock latency and error rate.
+
+**Explicit go/no-go gates:** (1) exact model import parity; (2) GPU measurements on authorized hardware; (3) at least one reproducible gain in quality per unit cost versus a strong tuned baseline; (4) independent evidence that ACF changes model behavior beyond orchestration; (5) storage and NMOS viability validated separately. A failure is an informative research result and must be recorded.
