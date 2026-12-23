@@ -1,6 +1,7 @@
 #include "neural_fixed.h"
 #include <stdint.h>
 int nm_object_smoke(void);
+int nm_graph_smoke(void);
 #define COM1 0x3f8
 static inline void outb(uint16_t port,uint8_t v) {
     __asm__ volatile("outb %0,%1"::"a"(v),"Nd"(port));
@@ -36,4 +37,7 @@ void kernel_main(uint32_t magic,uint32_t mbi) {
     if(nm_object_smoke()==0)
         emit("NMOS: NOF BYTE OBJECT PASS (VRAM EMULATED)\n");
     else emit("NMOS: NOF BYTE OBJECT FAIL\n");
+    if(nm_graph_smoke()==0)
+        emit("NMOS: HCCP DEPENDENCY GRAPH PASS (GPU EMULATED)\n");
+    else emit("NMOS: HCCP DEPENDENCY GRAPH FAIL\n");
 }
