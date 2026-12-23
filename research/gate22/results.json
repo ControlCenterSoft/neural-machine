@@ -1,0 +1,27 @@
+{
+  "scope": "small held-out original English documents, CPU-only, no pretrained model",
+  "steps": 160,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "train_docs": 10,
+  "test_docs": 4,
+  "tests_passed": 7,
+  "dense": {
+    "parameters": 22372,
+    "accuracy": 0.232205,
+    "loss": 2.584373,
+    "training_s": 0.613223,
+    "batch8_median_ms": 0.410663
+  },
+  "acf": {
+    "parameters": 22340,
+    "accuracy": 0.214193,
+    "loss": 2.608652,
+    "training_s": 0.781018,
+    "batch8_median_ms": 0.591818
+  },
+  "warning": "Unmatched active FLOPs; tiny corpus; no large LLM inference"
+}
