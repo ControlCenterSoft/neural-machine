@@ -36,6 +36,11 @@ int ni_verify(const ni_registry *r,const nb_store *s,nof_handle h){
   }
   return -1;
 }
+int ni_move_checked(ni_registry *r,nb_store *s,nof_handle h,nof_tier dest){
+  if(ni_verify(r,s,h))return -1;
+  if(nb_move(s,h,dest))return -1;
+  return ni_verify(r,s,h);
+}
 int ni_refresh(ni_registry *r,const nb_store *s,nof_handle old_h,nof_handle new_h){
   uint32_t hash;
   if(!r||old_h.id!=new_h.id||new_h.version<=old_h.version||
