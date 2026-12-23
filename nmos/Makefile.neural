@@ -11,8 +11,14 @@ build/neural_boot.o: kernel/neural_boot.c kernel/neural_fixed.h | build
 	$(CC) $(CFLAGS) -c $< -o $@
 build/neural_fixed.o: kernel/neural_fixed.c kernel/neural_fixed.h | build
 	$(CC) $(CFLAGS) -c $< -o $@
-build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o kernel/linker.ld
-	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o
+build/nof_core.o: ../neabi/nof_core.c ../neabi/nof_core.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/nof_bytes.o: ../neabi/nof_bytes.c ../neabi/nof_bytes.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/object_smoke.o: kernel/object_smoke.c ../neabi/nof_bytes.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+build/nmos-neural.elf: build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o kernel/linker.ld
+	$(LD) -m elf_i386 -T kernel/linker.ld -o $@ build/boot.o build/neural_boot.o build/neural_fixed.o build/nof_core.o build/nof_bytes.o build/object_smoke.o
 inspect: all
 	file build/nmos-neural.elf
 	grub-file --is-x86-multiboot build/nmos-neural.elf
