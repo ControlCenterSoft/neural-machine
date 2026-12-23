@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-24",
+  "local_tests": {
+    "passed": 6,
+    "failed": 0,
+    "tests": [
+      "parity",
+      "prefix causality",
+      "invalid token id",
+      "context limit",
+      "invalid attention heads",
+      "four random seeds"
+    ]
+  },
+  "max_abs_logit_error": 7.017211028914616e-8,
+  "reference": "separately coded PyTorch GPT-2 forward",
+  "subject": "Gate27 NumPy GPT-2 forward reconstructed locally",
+  "weights": "synthetic random, not pretrained",
+  "pretrained_model_imported": false,
+  "github_ci_verified": false,
+  "physical_gpu_benchmark": false
+}
