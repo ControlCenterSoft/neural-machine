@@ -1,0 +1,35 @@
+#include "neural_fixed.h"
+#include <stdint.h>
+#define COM1 0x3f8
+static inline void outb(uint16_t port,uint8_t v) {
+    __asm__ volatile("outb %0,%1"::"a"(v),"Nd"(port));
+}
+static inline uint8_t inb(uint16_t port) {
+    uint8_t v;__asm__ volatile("inb %1,%0":"=a"(v):"Nd"(port));return v;
+}
+static void serial_init(void) {
+    outb(COM1+1,0);outb(COM1+3,0x80);
+    outb(COM1,3);outb(COM1+1,0);
+    outb(COM1+3,3);outb(COM1+2,0xc7);outb(COM1+4,0x0b);
+}
+static void emit(const char *s) {
+    while(*s) {
+        unsigned n=100000;
+        while(!(inb(COM1+5)&0x20) && --n){}
+        if(!n)return;
+        if(*s=='\n')outb(COM1,'\r');
+        outb(COM1,(uint8_t)*s++);
+    }
+}
+void kernel_main(uint32_t magic,uint32_t mbi) {
+    (void)mbi;
+    serial_init();
+    if(magic!=0x2BADB002u) {emit("NMOS: BAD BOOT\n");return;}
+    emit("NMOS: BOOT OK\n");
+    nm_linear2 cpu={2*65536,-65536,0};
+    nm_linear2 gpu={65536,65536,0};
+    int32_t output=0;
+    if(nm_dual_eval(cpu,gpu,65536,2*65536,&output)==0 && output==3*65536)
+        emit("NMOS: CPU NEURAL GRAPH PASS (GPU BRANCH EMULATED)\n");
+    else emit("NMOS: NEURAL GRAPH FAIL\n");
+}
