@@ -1,5 +1,6 @@
 #include "neural_fixed.h"
 #include <stdint.h>
+int nm_object_smoke(void);
 #define COM1 0x3f8
 static inline void outb(uint16_t port,uint8_t v) {
     __asm__ volatile("outb %0,%1"::"a"(v),"Nd"(port));
@@ -32,4 +33,7 @@ void kernel_main(uint32_t magic,uint32_t mbi) {
     if(nm_dual_eval(cpu,gpu,65536,2*65536,&output)==0 && output==3*65536)
         emit("NMOS: CPU NEURAL GRAPH PASS (GPU BRANCH EMULATED)\n");
     else emit("NMOS: NEURAL GRAPH FAIL\n");
+    if(nm_object_smoke()==0)
+        emit("NMOS: NOF BYTE OBJECT PASS (VRAM EMULATED)\n");
+    else emit("NMOS: NOF BYTE OBJECT FAIL\n");
 }
