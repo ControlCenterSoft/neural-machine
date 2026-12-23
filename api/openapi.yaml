@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Neural Machine Research API
+  version: 0.1.0
+  description: Proposed contract only; not an implemented service.
+servers:
+  - url: https://neural-machine.example.invalid
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      responses:
+        '200':
+          description: Healthy
+  /v1/inference:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model, input]
+              properties:
+                model: {type: string}
+                input: {type: string, maxLength: 65536}
+                max_output_tokens: {type: integer, minimum: 1, maximum: 8192}
+      responses:
+        '200':
+          description: Inference result
+        '401':
+          description: Authentication required
+        '429':
+          description: Rate limit exceeded
+  /v1/jobs:
+    post:
+      responses:
+        '202':
+          description: Accepted
+  /v1/jobs/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Job status
+        '404':
+          description: Not found
+  /v1/metrics:
+    get:
+      responses:
+        '200':
+          description: Runtime metrics
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
