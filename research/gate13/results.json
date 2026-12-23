@@ -1,0 +1,1 @@
+{"generation":1,"objects":30,"max_abs_logit_error":5.960464477539062e-7,"token_parity":true,"restore_ms":[12.485310000556638,11.526836999109946,10.68995900095615,11.912878000657656,12.222414999996545],"mean_restore_ms":11.767479800255387,"note":"warm local filesystem CPU measurements; not cold NVMe","tests_passed":12}
