@@ -1,0 +1,15 @@
+{
+  "experiment": "Gate16 synthetic evidence availability",
+  "tests_passed": 14,
+  "n_total": 240,
+  "n_heldout": 120,
+  "accuracy": {
+    "closed_book": 0,
+    "retrieved_before_insertion": 0,
+    "oracle": 1,
+    "retrieved_after_insertion": 1
+  },
+  "abstention_unknown": 1,
+  "scope": "deterministic exact-identifier matcher, NOT a neural model",
+  "warning": "Timing is environment-dependent; run gate16.py to measure locally"
+}
