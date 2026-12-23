@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-24",
+  "source": "actual local assistant container measurements",
+  "environment": {
+    "hostname": "bb08906b1974",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "torch": "2.10.0+cpu",
+    "cuda_available": false
+  },
+  "cpu": {
+    "matrix_n": 256,
+    "repeats": 5,
+    "median_gflops_est": 102.53392470207832
+  },
+  "ram": {
+    "mib": 32,
+    "repeats": 5,
+    "median_gib_per_s": 10.773354474118445
+  },
+  "filesystem": {
+    "mib": 8,
+    "repeats": 3,
+    "median_write_mib_s": 1912.7709504704326,
+    "median_read_mib_s": 315.0806086593251
+  },
+  "notes": [
+    "Measurements from assistant container, not RTX 2080 Ti host",
+    "Filesystem read likely cached and filesystem type not proven NVMe",
+    "NumPy matrix FLOPs estimate is not LLM inference",
+    "Published Gate33 benchmark code tests have not been independently executed in a clean GitHub checkout",
+    "No real pretrained model or tokens/sec measured"
+  ]
+}
