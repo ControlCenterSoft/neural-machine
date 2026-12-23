@@ -50,7 +50,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install research dependencies
-        run: python -m pip install --disable-pip-version-check "torch>=2.2,<3" "numpy>=1.26,<3" "scipy>=1.11,<2" "safetensors>=0.4,<1"
+        run: python -m pip install --disable-pip-version-check "torch>=2.2,<3" "numpy>=1.26,<3" "scipy>=1.11,<2" "safetensors>=0.4,<1" "regex>=2024.0"
       - name: Gate 19 Safetensors validation
         run: PYTHONPATH=research/gate19 python -m unittest discover -s research/gate19 -p 'test_*.py' -v
       - name: Gate 21 ACF causality and gradient
@@ -61,6 +61,8 @@ jobs:
         run: PYTHONPATH=research/gate27 python -m unittest discover -s research/gate27 -p 'test_*.py' -v
       - name: Gate 28 independently verified GPT-2 parity
         run: PYTHONPATH=research/gate27:research/gate28 python -m unittest discover -s research/gate28 -p 'test_*.py' -v
+      - name: Gate 29 offline GPT-2 BPE tokenizer
+        run: PYTHONPATH=research/gate29 python -m unittest discover -s research/gate29 -p 'test_*.py' -v
       - name: Gate 24 profiler and Gate 25 source contract
         env:
           OPENBLAS_NUM_THREADS: "1"
