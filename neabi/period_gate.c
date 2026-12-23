@@ -1,5 +1,4 @@
 #include "period_gate.h"
-#include <limits.h>
 static pg_task *find(pg_period *p,uint32_t id){
   if(!p||!id)return 0;
   for(size_t i=0;i<p->count;i++)if(p->tasks[i].id==id)return &p->tasks[i];
