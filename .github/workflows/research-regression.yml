@@ -73,6 +73,8 @@ jobs:
         run: PYTHONPATH=research/gate33 python -m unittest discover -s research/gate33 -p 'test_*.py' -v
       - name: Gate 34 bounded GPU probe (CPU runner must skip)
         run: PYTHONPATH=research/gate34 python -m unittest discover -s research/gate34 -p 'test_*.py' -v
+      - name: Gate 35 fail-closed GPU thermal guard
+        run: PYTHONPATH=research/gate35 python -m unittest discover -s research/gate35 -p 'test_*.py' -v
       - name: Gate 24 profiler and Gate 25 source contract
         env:
           OPENBLAS_NUM_THREADS: "1"
