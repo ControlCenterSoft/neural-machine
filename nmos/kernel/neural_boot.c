@@ -6,6 +6,7 @@ int nm_dataflow_smoke(void);
 int nm_tensor_smoke(void);
 int nm_placement_smoke(void);
 int nm_queue_smoke(void);
+int nm_dual_tensor_smoke(void);
 #define COM1 0x3f8
 static inline void outb(uint16_t port,uint8_t v) {
     __asm__ volatile("outb %0,%1"::"a"(v),"Nd"(port));
@@ -56,4 +57,7 @@ void kernel_main(uint32_t magic,uint32_t mbi) {
     if(nm_queue_smoke()==0)
         emit("NMOS: HCCP DUAL LANE QUEUE PASS (GPU EMULATED)\n");
     else emit("NMOS: HCCP DUAL LANE QUEUE FAIL\n");
+    if(nm_dual_tensor_smoke()==0)
+        emit("NMOS: HCCP NOF DUAL TENSOR PASS (GPU EMULATED)\n");
+    else emit("NMOS: HCCP NOF DUAL TENSOR FAIL\n");
 }
