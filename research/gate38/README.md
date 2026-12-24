@@ -1,0 +1,9 @@
+# Neural Machine Gate38 — real checkpoint acquisition gate
+
+Gate38 implements an explicit downloader for the **real** `openai-community/gpt2` reference model and its tokenizer, requiring a trusted full 40-character commit revision, a Hugging Face model-card MIT license tag, and a matching upstream Git-LFS SHA-256 for `model.safetensors`. It downloads `config.json`, `model.safetensors`, `vocab.json`, `merges.txt` to an operator-selected directory and records file hashes. It refuses to claim tokenizer parity, independent logit parity or completed legal license review.
+
+**Current result:** checkpoint NOT acquired. Container DNS resolution for `huggingface.co` failed and direct file download was unsuccessful. No actual upstream revision SHA or LFS SHA has been authenticated in this session. Nine mock-based regression tests are included; they exercise contract checks but do not validate actual Hugging Face availability or a real checkpoint.
+
+Usage: `PYTHONPATH=research/gate38 python -m unittest -v research/gate38/test_acquire.py`; on a network-enabled authorized research machine with `huggingface_hub` installed: `python research/gate38/acquire_gpt2.py --revision <TRUSTED_40_CHAR_COMMIT_SHA> --directory /safe/path/gpt2 --report /safe/path/gpt2-acquisition.json`. Do not substitute `main` for the pinned commit.
+
+**Trust boundary:** The LFS digest and MIT license tag are Hugging Face upstream metadata, not independently authenticated legal provenance. The download function does not modify production infrastructure; it writes files only to the chosen directory. To accept a real model, additionally verify upstream repository license text, official tokenizer token-ID parity, and logits against a trusted Transformers reference. The 15–30 tok/s / 400GB-artifact-quality goal remains unverified.
