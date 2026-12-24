@@ -51,13 +51,21 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--probe',required=True)
  p.add_argument('--mib',type=int,default=8);p.add_argument('--repeats',type=int,default=3);a=p.parse_args()
  if not (1<=a.mib<=64 and 1<=a.repeats<=20):p.error('bounds exceeded')
- output=Path(a.out).resolve();probe=Path(a.probe).resolve(strict=True)
+ output=Path(a.out).absolute();probe=Path(a.probe).resolve(strict=True)
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'gate37'))
+ from freshness import validate_new_output_path,validate_fresh_output
+ try:validate_new_output_path(output)
+ except (ValueError,FileExistsError) as exc:
+  print(json.dumps({'status':'blocked','reason':'unsafe output path: '+type(exc).__name__}))
+  raise SystemExit(2)
+ started_ns=time.time_ns()
  cmd=[sys.executable,str(probe),'--mib',str(a.mib),'--repeats',str(a.repeats),'--out',str(output)]
  report=supervise(cmd)
  if report['status']=='completed':
   sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'gate36'))
   from acceptance import verify_gpu_artifact
   try:
+   validate_fresh_output(output,started_ns)
    verified=verify_gpu_artifact(output)
    report['artifact_verified']=True
    report['gpu_name']=verified['gpu_name']
