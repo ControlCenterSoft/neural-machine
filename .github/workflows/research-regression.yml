@@ -79,6 +79,8 @@ jobs:
         run: PYTHONPATH=research/gate36 python -m unittest discover -s research/gate36 -p 'test_*.py' -v
       - name: Gate 37 GPU result freshness and stale-file regression
         run: PYTHONPATH=research/gate37 python -m unittest discover -s research/gate37 -p 'test_*.py' -v
+      - name: Gate 38 pinned real-model acquisition mock contract
+        run: PYTHONPATH=research/gate38 python -m unittest discover -s research/gate38 -p 'test_*.py' -v
       - name: Gate 24 profiler and Gate 25 source contract
         env:
           OPENBLAS_NUM_THREADS: "1"
