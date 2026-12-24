@@ -54,6 +54,17 @@ def main():
  output=Path(a.out).resolve();probe=Path(a.probe).resolve(strict=True)
  cmd=[sys.executable,str(probe),'--mib',str(a.mib),'--repeats',str(a.repeats),'--out',str(output)]
  report=supervise(cmd)
+ if report['status']=='completed':
+  sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'gate36'))
+  from acceptance import verify_gpu_artifact
+  try:
+   verified=verify_gpu_artifact(output)
+   report['artifact_verified']=True
+   report['gpu_name']=verified['gpu_name']
+  except Exception as exc:
+   report['status']='rejected'
+   report['reason']='GPU result not verified: '+type(exc).__name__
+   report['artifact_verified']=False
  output.with_name(output.name+'.guard.json').write_text(json.dumps(report,indent=2)+'\n')
  print(json.dumps(report,indent=2))
  if report['status']!='completed':raise SystemExit(2)
