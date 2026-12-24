@@ -77,6 +77,8 @@ jobs:
         run: PYTHONPATH=research/gate35 python -m unittest discover -s research/gate35 -p 'test_*.py' -v
       - name: Gate 36 fail-closed GPU measurement acceptance
         run: PYTHONPATH=research/gate36 python -m unittest discover -s research/gate36 -p 'test_*.py' -v
+      - name: Gate 37 GPU result freshness and stale-file regression
+        run: PYTHONPATH=research/gate37 python -m unittest discover -s research/gate37 -p 'test_*.py' -v
       - name: Gate 24 profiler and Gate 25 source contract
         env:
           OPENBLAS_NUM_THREADS: "1"
