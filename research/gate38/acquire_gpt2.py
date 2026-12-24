@@ -18,8 +18,6 @@ def validate_metadata(info,revision):
  if getattr(info,'sha',None)!=revision:raise ValueError('resolved revision differs')
  card=getattr(info,'card_data',None)
  license_id=getattr(card,'license',None) if card is not None else None
- if license_id is None:
-  license_id=(getattr(info,'pipeline_tag',None) and None)
  if license_id!='mit':raise ValueError('license metadata is not MIT; manual verification required')
  siblings={s.rfilename:s for s in getattr(info,'siblings',[])}
  if any(n not in siblings for n in FILES):raise ValueError('missing checkpoint or tokenizer file')
@@ -39,7 +37,7 @@ def acquire(repo_id,revision,directory,api=None,download=None):
  files={}
  for name in FILES:
   path=Path(download(repo_id=repo_id,filename=name,revision=revision,local_dir=str(root)))
-  if path.is_symlink() or not path.is_file() or path.name!=name:raise ValueError('unsafe downloaded path')
+  if path.is_symlink() or not path.is_file() or path.name!=name or path.resolve().parent!=root:raise ValueError('unsafe downloaded path')
   digest=sha256(path)
   if name=='model.safetensors' and digest!=upstream_weight_sha:raise ValueError('weight digest mismatch')
   files[name]={'sha256':digest,'bytes':path.stat().st_size}
