@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-24",
+  "issue": "Gate35 accepted child exit 0 even if Gate34 result status=skipped",
+  "fix": "Gate35 main now verifies Gate34 result JSON via Gate36 before success",
+  "tests": {
+    "passed": 10,
+    "failed": 0,
+    "seconds": 0.01,
+    "environment": "local Python stdlib"
+  },
+  "github_ci_success": false,
+  "gpu_measured": false,
+  "pretrained_model_imported": false,
+  "production_modified": false
+}
